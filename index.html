@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Earth Memory Network | AI Environmental Intelligence Platform</title>
+    <meta name="description"
+        content="Explore Earth's past, understand present environmental health, and simulate future solutions with AI-powered satellite analytics and the Earth Repair Lab.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js for beautiful environmental graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Canvas Confetti for Earth Repair Lab success simulation -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="dark-theme">
+
+    <!-- Ambient Glow Layers Background -->
+    <div class="glow-bg glow-emerald"></div>
+    <div class="glow-bg glow-cyan"></div>
+    <div class="glow-bg glow-purple"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="glass-navbar">
+        <div class="nav-container">
+            <a href="#" class="brand-logo" onclick="switchTab('landing'); return false;">
+                <div class="logo-icon-wrapper">
+                    <i data-lucide="globe" class="logo-icon"></i>
+                    <div class="logo-pulse"></div>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">EARTH MEMORY</span>
+                    <span class="brand-tag">NETWORK AI</span>
+                </div>
+            </a>
+
+            <div class="nav-links" id="nav-links">
+                <button class="nav-btn active" data-tab="landing" onclick="switchTab('landing')">
+                    <i data-lucide="home"></i> Home
+                </button>
+                <button class="nav-btn" data-tab="dashboard" onclick="switchTab('dashboard')">
+                    <i data-lucide="layout-dashboard"></i> Dashboard
+                </button>
+                <button class="nav-btn" data-tab="timeline" onclick="switchTab('timeline')">
+                    <i data-lucide="history"></i> Timeline
+                </button>
+                <button class="nav-btn" data-tab="predictions" onclick="switchTab('predictions')">
+                    <i data-lucide="trending-up"></i> Predictions
+                </button>
+                <button class="nav-btn hero-tab-btn" data-tab="repair-lab" onclick="switchTab('repair-lab')">
+                    <i data-lucide="sprout"></i> 🌱 Repair Lab
+                </button>
+                <button class="nav-btn" data-tab="global-map" onclick="switchTab('global-map')">
+                    <i data-lucide="map"></i> Global Map
+                </button>
+                <button class="nav-btn" data-tab="earth-ai" onclick="switchTab('earth-ai')">
+                    <i data-lucide="bot"></i> Earth AI
+                </button>
+            </div>
+
+            <div class="nav-actions">
+                <button class="icon-btn" id="search-nav-btn" title="Quick Search" onclick="toggleQuickSearchModal()">
+                    <i data-lucide="search"></i>
+                </button>
+
+                <div class="auth-wrapper" id="auth-status-container">
+                    <button class="glass-btn btn-sm login-btn" onclick="openAuthModal()">
+                        <i data-lucide="user"></i> Login / Sign Up
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT CONTAINERS -->
+    <main id="app-viewport">
+
+        <!-- ================= PAGE 1: LANDING PAGE ================= -->
+        <section id="tab-landing" class="tab-page active">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="badge-pill glow-pill">
+                        <span class="live-dot"></span> AI ENVIRONMENTAL INTELLIGENCE PLATFORM v3.4
+                    </div>
+
+                    <h1 class="hero-title">
+                        See the Past.<br>
+                        <span class="gradient-text">Understand the Present.</span><br>
+                        Shape the Future.
+                    </h1>
+
+                    <p class="hero-subtitle">
+                        Explore 30+ years of high-resolution satellite history, track real-time planetary metrics,
+                        run AI future climate predictions, and simulate ecological restoration in the Earth Repair Lab.
+                    </p>
+
+                    <!-- Hero Search Bar -->
+                    <div class="hero-search-wrapper">
+                        <div class="search-input-box">
+                            <i data-lucide="search" class="search-icon"></i>
+                            <input type="text" id="hero-search-input"
+                                placeholder="Search any location on Earth (e.g., Amazon, Delhi, Venice)..."
+                                autocomplete="off">
+                            <button class="search-action-btn" onclick="executeSearchFromInput('hero-search-input')">
+                                Explore <i data-lucide="arrow-right"></i>
+                            </button>
+                        </div>
+                        <div class="search-suggestions" id="hero-search-suggestions"></div>
+                    </div>
+
+                    <!-- Hero Action Buttons -->
+                    <div class="hero-buttons">
+                        <button class="glass-btn btn-primary btn-lg glow-emerald-btn" onclick="switchTab('dashboard')">
+                            <i data-lucide="compass"></i> Explore Dashboard
+                        </button>
+                        <button class="glass-btn btn-secondary btn-lg" onclick="startInteractiveDemo()">
+                            <i data-lucide="play-circle"></i> Watch Interactive Demo
+                        </button>
+                    </div>
+
+                    <!-- Live Environmental Statistics -->
+                    <div class="hero-stats-grid">
+                        <div class="stat-card glass-card">
+                            <div class="stat-icon"><i data-lucide="globe-2"></i></div>
+                            <div class="stat-val" id="stat-countries">195+</div>
+                            <div class="stat-lbl">Countries Covered</div>
+                        </div>
+                        <div class="stat-card glass-card">
+                            <div class="stat-icon"><i data-lucide="calendar"></i></div>
+                            <div class="stat-val" id="stat-years">30+</div>
+                            <div class="stat-lbl">Years Satellite History</div>
+                        </div>
+                        <div class="stat-card glass-card">
+                            <div class="stat-icon"><i data-lucide="file-text"></i></div>
+                            <div class="stat-val" id="stat-reports">142,850+</div>
+                            <div class="stat-lbl">Reports Generated</div>
+                        </div>
+                        <div class="stat-card glass-card">
+                            <div class="stat-icon"><i data-lucide="cpu"></i></div>
+                            <div class="stat-val" id="stat-predictions">89,400+</div>
+                            <div class="stat-lbl">AI Predictions Made</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero 3D Globe Visualizer -->
+                <div class="hero-visual">
+                    <div class="globe-stage">
+                        <canvas id="hero-globe-canvas" width="600" height="600"></canvas>
+                        <div class="globe-overlay-info glass-card fade-in">
+                            <div class="globe-location-tag">
+                                <span class="pulse-dot"></span> LIVE SATELLITE FEED
+                            </div>
+                            <h4 id="globe-active-location">Amazon Rainforest, Brazil</h4>
+                            <div class="mini-metrics">
+                                <span>Health Score: <strong class="text-warning">64/100</strong></span>
+                                <span>Temp Δ: <strong class="text-danger">+1.8°C</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 2: HOME DASHBOARD ================= -->
+        <section id="tab-dashboard" class="tab-page">
+            <div class="page-container">
+                <!-- Dashboard Header Search & Welcome -->
+                <div class="dashboard-header glass-card">
+                    <div class="dash-welcome">
+                        <h2>Planetary Intelligence Dashboard</h2>
+                        <p>Real-time telemetry, location health metrics & environmental risk index.</p>
+                    </div>
+                    <div class="dash-search-box">
+                        <i data-lucide="search"></i>
+                        <input type="text" id="dash-search-input" placeholder="Search any location..."
+                            autocomplete="off">
+                        <button class="btn-sm glass-btn"
+                            onclick="executeSearchFromInput('dash-search-input')">Search</button>
+                    </div>
+                </div>
+
+                <!-- Global Quick Stats Banner -->
+                <div class="quick-stats-grid">
+                    <div class="qstat-card glass-card">
+                        <div class="qstat-header">
+                            <span><i data-lucide="thermometer"></i> Global Temp Anomaly</span>
+                            <span class="badge badge-danger">+1.45°C</span>
+                        </div>
+                        <div class="qstat-body">
+                            <div class="qstat-num">+1.45°C</div>
+                            <div class="qstat-sub">vs pre-industrial baseline</div>
+                        </div>
+                        <canvas id="chart-temp-spark" class="sparkline-canvas"></canvas>
+                    </div>
+
+                    <div class="qstat-card glass-card">
+                        <div class="qstat-header">
+                            <span><i data-lucide="trees"></i> Global Forest Cover</span>
+                            <span class="badge badge-warning">-0.8% / yr</span>
+                        </div>
+                        <div class="qstat-body">
+                            <div class="qstat-num">31.2%</div>
+                            <div class="qstat-sub">3.8 Billion Hectares remaining</div>
+                        </div>
+                        <canvas id="chart-forest-spark" class="sparkline-canvas"></canvas>
+                    </div>
+
+                    <div class="qstat-card glass-card">
+                        <div class="qstat-header">
+                            <span><i data-lucide="cloud-rain"></i> Carbon Emissions</span>
+                            <span class="badge badge-danger">37.4 Gt</span>
+                        </div>
+                        <div class="qstat-body">
+                            <div class="qstat-num">421.3 ppm</div>
+                            <div class="qstat-sub">Atmospheric CO2 Concentration</div>
+                        </div>
+                        <canvas id="chart-co2-spark" class="sparkline-canvas"></canvas>
+                    </div>
+
+                    <div class="qstat-card glass-card">
+                        <div class="qstat-header">
+                            <span><i data-lucide="flame"></i> Active Wildfire Risk</span>
+                            <span class="badge badge-warning">High</span>
+                        </div>
+                        <div class="qstat-body">
+                            <div class="qstat-num">1,482</div>
+                            <div class="qstat-sub">Satellite Thermal Hotspots Today</div>
+                        </div>
+                        <canvas id="chart-fire-spark" class="sparkline-canvas"></canvas>
+                    </div>
+                </div>
+
+                <!-- Main Dashboard Grid -->
+                <div class="dashboard-grid">
+
+                    <!-- Left Column: Trending Locations & Recent Searches -->
+                    <div class="dash-left-col">
+                        <div class="glass-card section-card">
+                            <div class="card-title">
+                                <h3><i data-lucide="flame" class="icon-emerald"></i> Trending Hotspots</h3>
+                                <span class="badge badge-cyan">Featured Data</span>
+                            </div>
+                            <div class="trending-grid" id="trending-locations-list">
+                                <!-- Populated dynamically by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Recent Searches -->
+                        <div class="glass-card section-card">
+                            <div class="card-title">
+                                <h3><i data-lucide="history"></i> Recent Searches</h3>
+                                <button class="btn-text" onclick="clearRecentSearches()">Clear</button>
+                            </div>
+                            <div class="recent-tags-wrapper" id="recent-searches-list">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Environmental News Ticker -->
+                        <div class="glass-card section-card">
+                            <div class="card-title">
+                                <h3><i data-lucide="newspaper"></i> Environmental Telemetry Feed</h3>
+                            </div>
+                            <div class="news-list" id="news-feed-container">
+                                <!-- News items populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Active Location Deep-Dive & Health Score -->
+                    <div class="dash-right-col">
+                        <div class="glass-card location-master-card" id="location-master-container">
+                            <div class="loc-header-banner" id="loc-banner">
+                                <div class="loc-badge-group">
+                                    <span class="badge badge-emerald" id="loc-country">Brazil</span>
+                                    <span class="badge badge-purple" id="loc-coords">-3.4653, -62.2159</span>
+                                </div>
+                                <h2 id="loc-name">Amazon Rainforest</h2>
+                                <p id="loc-tagline">Primary tropical rainforest suffering from illegal logging &
+                                    agricultural expansion.</p>
+                            </div>
+
+                            <!-- Score Gauge & Summary -->
+                            <div class="health-score-section">
+                                <div class="score-gauge-wrapper">
+                                    <svg class="score-circle-svg" viewBox="0 0 120 120">
+                                        <circle class="score-bg-ring" cx="60" cy="60" r="50"></circle>
+                                        <circle class="score-fg-ring" id="score-ring-progress" cx="60" cy="60" r="50"
+                                            stroke-dasharray="314.15" stroke-dashoffset="100"></circle>
+                                    </svg>
+                                    <div class="score-center-text">
+                                        <span class="score-num" id="health-score-val">58</span>
+                                        <span class="score-lbl">Health Score</span>
+                                    </div>
+                                </div>
+
+                                <div class="score-details">
+                                    <div class="score-status-badge" id="score-status-badge">
+                                        <i data-lucide="alert-triangle"></i> MODERATE RISK
+                                    </div>
+                                    <p id="score-summary-text">
+                                        Environmental stability is stressed due to declining tree density (-1.4%/yr) and
+                                        elevated thermal anomalies during dry season.
+                                    </p>
+                                    <div class="score-quick-actions">
+                                        <button class="glass-btn btn-sm btn-primary" onclick="switchTab('timeline')">
+                                            <i data-lucide="clock"></i> Timeline (1995-2026)
+                                        </button>
+                                        <button class="glass-btn btn-sm glow-emerald-btn"
+                                            onclick="openRepairLabForCurrentLocation()">
+                                            <i data-lucide="sprout"></i> Repair Lab
+                                        </button>
+                                        <button class="glass-btn btn-sm" onclick="generateReportForCurrentLocation()">
+                                            <i data-lucide="file-text"></i> Export Report
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Location Environmental Metrics Cards Grid -->
+                            <div class="metrics-grid-title">
+                                <h4>Environmental Health Indicators</h4>
+                            </div>
+
+                            <div class="metrics-cards-grid" id="location-metrics-grid">
+                                <!-- Cards populated by JS (Forest Cover, Urban Growth, Water, Temp, AQI, Flood Risk, Biodiversity, Carbon) -->
+                            </div>
+
+                            <!-- AI Executive Analysis Summary -->
+                            <div class="ai-summary-box glass-card">
+                                <div class="ai-box-header">
+                                    <i data-lucide="sparkles" class="icon-cyan"></i>
+                                    <span>Earth AI Diagnostic Synthesis</span>
+                                </div>
+                                <p id="ai-synthesis-text">
+                                    Analyzing 30-year temporal satellite array... Deforestation vector accelerating
+                                    along southern arc. Reduced canopy transpiration contributes to a +1.8°C
+                                    microclimate heating. Immediate wetland restoration and canopy corridor protection
+                                    recommended.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 3: HISTORICAL TIMELINE & COMPARE VIEW ================= -->
+        <section id="tab-timeline" class="tab-page">
+            <div class="page-container">
+                <div class="timeline-header glass-card">
+                    <div class="timeline-title-area">
+                        <h2><i data-lucide="history" class="icon-emerald"></i> 30-Year Satellite Memory (1995 – 2026)
+                        </h2>
+                        <p>Witness landscape transformation, urban sprawl, ice retreat, and ecosystem shifts over time.
+                        </p>
+                    </div>
+
+                    <div class="timeline-mode-toggle">
+                        <button class="mode-btn active" id="mode-single-btn" onclick="setTimelineMode('single')">
+                            <i data-lucide="square"></i> Single View
+                        </button>
+                        <button class="mode-btn" id="mode-compare-btn" onclick="setTimelineMode('compare')">
+                            <i data-lucide="columns"></i> Compare View (1995 vs 2026)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Single View Timeline Stage -->
+                <div id="single-timeline-view" class="timeline-stage-wrapper glass-card">
+                    <div class="satellite-frame">
+                        <img id="satellite-img-display"
+                            src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200&auto=format&fit=crop"
+                            alt="Satellite imagery">
+                        <div class="satellite-hud">
+                            <div class="hud-item"><i data-lucide="calendar"></i> YEAR: <strong
+                                    id="hud-year">2026</strong></div>
+                            <div class="hud-item"><i data-lucide="map-pin"></i> LOCATION: <strong
+                                    id="hud-location">Amazon Rainforest</strong></div>
+                            <div class="hud-item"><i data-lucide="layers"></i> BAND: <strong>Landsat-8
+                                    TrueColor/NIR</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Slider Controls -->
+                    <div class="timeline-controls-panel">
+                        <div class="year-ticks-row">
+                            <button class="year-tick" onclick="setTimelineYear(1995)">1995</button>
+                            <button class="year-tick" onclick="setTimelineYear(2000)">2000</button>
+                            <button class="year-tick" onclick="setTimelineYear(2005)">2005</button>
+                            <button class="year-tick" onclick="setTimelineYear(2010)">2010</button>
+                            <button class="year-tick" onclick="setTimelineYear(2015)">2015</button>
+                            <button class="year-tick" onclick="setTimelineYear(2020)">2020</button>
+                            <button class="year-tick active" onclick="setTimelineYear(2026)">2026</button>
+                        </div>
+
+                        <div class="timeline-slider-wrapper">
+                            <input type="range" id="timeline-range-slider" min="1995" max="2026" value="2026" step="1"
+                                oninput="onTimelineSliderChange(this.value)">
+                        </div>
+
+                        <div class="timeline-play-row">
+                            <button class="glass-btn btn-primary" id="timeline-play-btn" onclick="togglePlayTimeline()">
+                                <i data-lucide="play"></i> Play Timeline
+                            </button>
+                            <span class="timeline-speed-badge">Speed: 1x</span>
+                        </div>
+                    </div>
+
+                    <!-- Year Diagnostic Insight -->
+                    <div class="timeline-insight-box">
+                        <div class="insight-badge"><i data-lucide="cpu"></i> AI Temporal Log - <span
+                                id="insight-year-lbl">2026</span></div>
+                        <p id="timeline-year-explanation">
+                            In 2026, canopy cover has reached a critical threshold. Agricultural perimeter encroaches
+                            into protected indigenous reserves.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Compare Split-Screen Curtain View -->
+                <div id="compare-timeline-view" class="timeline-stage-wrapper glass-card hidden">
+                    <div class="compare-container" id="compare-container-box">
+                        <div class="compare-layer compare-before">
+                            <img id="compare-img-1995"
+                                src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200&auto=format&fit=crop"
+                                alt="1995 satellite view">
+                            <span class="compare-badge left">1995 SATELLITE BASELINE</span>
+                        </div>
+                        <div class="compare-layer compare-after" id="compare-after-layer">
+                            <img id="compare-img-2026"
+                                src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop"
+                                alt="2026 satellite view">
+                            <span class="compare-badge right">2026 CURRENT STATE</span>
+                        </div>
+
+                        <div class="compare-slider-handle" id="compare-handle">
+                            <div class="handle-line"></div>
+                            <div class="handle-circle"><i data-lucide="chevrons-left-right"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="compare-stats-footer">
+                        <div class="comp-stat-col">
+                            <h5>Forest Cover Change</h5>
+                            <span class="val text-danger">-22.4% Loss</span>
+                        </div>
+                        <div class="comp-stat-col">
+                            <h5>Urban Footprint Expansion</h5>
+                            <span class="val text-warning">+145% Growth</span>
+                        </div>
+                        <div class="comp-stat-col">
+                            <h5>Water Surface Area</h5>
+                            <span class="val text-danger">-12.8% Depletion</span>
+                        </div>
+                        <div class="comp-stat-col">
+                            <h5>Mean Temp Anomaly</h5>
+                            <span class="val text-danger">+1.8°C Increase</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 4: FUTURE PREDICTIONS ================= -->
+        <section id="tab-predictions" class="tab-page">
+            <div class="page-container">
+                <div class="predictions-header glass-card">
+                    <div>
+                        <h2><i data-lucide="trending-up" class="icon-cyan"></i> AI Predictive Climate Modeling</h2>
+                        <p>Simulating climate trajectories based on historical telemetry & machine learning models.</p>
+                    </div>
+
+                    <div class="scenario-selector">
+                        <label>Policy Scenario:</label>
+                        <select id="prediction-scenario-select" onchange="updatePredictionsDisplay()">
+                            <option value="bau">Business As Usual (High Emissions)</option>
+                            <option value="mod" selected>Moderate Climate Action</option>
+                            <option value="netzero">Aggressive Net-Zero Policy</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="predictions-grid">
+                    <!-- Year selector tabs -->
+                    <div class="pred-year-nav">
+                        <button class="pred-year-btn" onclick="selectPredictionYear(2030)">2030 Projection</button>
+                        <button class="pred-year-btn active" onclick="selectPredictionYear(2035)">2035
+                            Projection</button>
+                        <button class="pred-year-btn" onclick="selectPredictionYear(2040)">2040 Projection</button>
+                        <button class="pred-year-btn" onclick="selectPredictionYear(2050)">2050 Horizon</button>
+                    </div>
+
+                    <div class="pred-main-stage glass-card">
+                        <div class="pred-visual-box">
+                            <img id="prediction-satellite-visual"
+                                src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1200&auto=format&fit=crop"
+                                alt="Prediction simulation">
+                            <div class="pred-hud-badge">
+                                <i data-lucide="cpu"></i> SIMULATED YEAR: <strong id="pred-year-val">2035</strong>
+                                <span class="confidence-tag">Confidence: <strong
+                                        id="pred-confidence-val">89%</strong></span>
+                            </div>
+                        </div>
+
+                        <!-- Predicted Indicators Grid -->
+                        <div class="pred-indicators-grid" id="prediction-indicators-grid">
+                            <!-- Dynamically updated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 5: HERO FEATURE - 🌱 EARTH REPAIR LAB ================= -->
+        <section id="tab-repair-lab" class="tab-page">
+            <div class="page-container">
+                <div class="lab-header glass-card">
+                    <div class="lab-title-box">
+                        <div class="lab-icon-badge"><i data-lucide="sprout"></i></div>
+                        <div>
+                            <h2>🌱 Earth Repair Lab <span class="badge badge-emerald">Interactive AI Simulator</span>
+                            </h2>
+                            <p>Test ecological policies, reforest biomes, cut industrial emissions, and simulate
+                                planetary restoration in real-time.</p>
+                        </div>
+                    </div>
+
+                    <button class="glass-btn btn-primary glow-emerald-btn btn-lg" onclick="runEarthRepairSimulation()">
+                        <i data-lucide="cpu"></i> Run AI Simulation
+                    </button>
+                </div>
+
+                <div class="lab-grid">
+                    <!-- Left Column: Interactive Action Sliders -->
+                    <div class="lab-controls-card glass-card">
+                        <h3><i data-lucide="sliders"></i> Policy & Action Controls</h3>
+                        <p class="slider-intro">Adjust parameters below to model restoration strategies for <strong
+                                id="repair-lab-loc-name">Amazon Rainforest</strong>:</p>
+
+                        <div class="sliders-list">
+
+                            <div class="slider-group">
+                                <div class="slider-label-row">
+                                    <span><i data-lucide="trees" class="icon-emerald"></i> Tree Plantation &
+                                        Reforestation</span>
+                                    <span class="slider-val" id="val-trees">+25,000 ha</span>
+                                </div>
+                                <input type="range" class="lab-slider" id="slider-trees" min="0" max="100000"
+                                    step="2500" value="25000" oninput="onRepairSliderInput()">
+                            </div>
+
+                            <div class="slider-group">
+                                <div class="slider-label-row">
+                                    <span><i data-lucide="waves" class="icon-cyan"></i> Restore Wetlands &
+                                        Mangroves</span>
+                                    <span class="slider-val" id="val-wetlands">+12,000 ha</span>
+                                </div>
+                                <input type="range" class="lab-slider" id="slider-wetlands" min="0" max="50000"
+                                    step="1000" value="12000" oninput="onRepairSliderInput()">
+                            </div>
+
+                            <div class="slider-group">
+                                <div class="slider-label-row">
+                                    <span><i data-lucide="car" class="icon-warning"></i> Reduce Vehicle & Fossil
+                                        Transit</span>
+                                    <span class="slider-val" id="val-vehicles">-35%</span>
+                                </div>
+                                <input type="range" class="lab-slider" id="slider-vehicles" min="0" max="80" step="5"
+                                    value="35" oninput="onRepairSliderInput()">
+                            </div>
+
+                            <div class="slider-group">
+                                <div class="slider-label-row">
+                                    <span><i data-lucide="sun" class="icon-cyan"></i> Renewable Energy Adoption</span>
+                                    <span class="slider-val" id="val-renewable">60% Grid Share</span>
+                                </div>
+                                <input type="range" class="lab-slider" id="slider-renewable" min="10" max="100" step="5"
+                                    value="60" oninput="onRepairSliderInput()">
+                            </div>
+
+                            <div class="slider-group">
+                                <div class="slider-label-row">
+                                    <span><i data-lucide="factory" class="icon-danger"></i> Cut Industrial
+                                        Pollution</span>
+                                    <span class="slider-val" id="val-industrial">-45%</span>
+                                </div>
+                                <input type="range" class="lab-slider" id="slider-industrial" min="0" max="90" step="5"
+                                    value="45" oninput="onRepairSliderInput()">
+                            </div>
+
+                            <div class="slider-group">
+                                <div class="slider-label-row">
+                                    <span><i data-lucide="cloud-rain" class="icon-cyan"></i> Rainwater Harvesting
+                                        Infrastructure</span>
+                                    <span class="slider-val" id="val-rainwater">+40% Capacity</span>
+                                </div>
+                                <input type="range" class="lab-slider" id="slider-rainwater" min="0" max="100" step="5"
+                                    value="40" oninput="onRepairSliderInput()">
+                            </div>
+
+                            <div class="slider-group">
+                                <div class="slider-label-row">
+                                    <span><i data-lucide="trash-2"></i> Plastic Waste & Contamination Cut</span>
+                                    <span class="slider-val" id="val-plastic">-50% Reduction</span>
+                                </div>
+                                <input type="range" class="lab-slider" id="slider-plastic" min="0" max="95" step="5"
+                                    value="50" oninput="onRepairSliderInput()">
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Live Simulation Outcome & Comparison -->
+                    <div class="lab-results-card glass-card">
+                        <div class="results-header">
+                            <h3><i data-lucide="activity" class="icon-emerald"></i> Simulated Planetary Impact</h3>
+                            <span class="badge badge-emerald" id="sim-status-badge">READY TO SIMULATE</span>
+                        </div>
+
+                        <!-- Before vs After Score Comparison Box -->
+                        <div class="score-comparison-hero">
+                            <div class="score-box before-box">
+                                <span class="box-lbl">SCORE BEFORE</span>
+                                <span class="score-huge text-warning" id="sim-score-before">58</span>
+                                <span class="sub-lbl">Moderate Risk</span>
+                            </div>
+
+                            <div class="comparison-arrow">
+                                <i data-lucide="arrow-right"></i>
+                                <span class="delta-badge text-emerald" id="sim-score-delta">+26 Pts</span>
+                            </div>
+
+                            <div class="score-box after-box glow-emerald-box">
+                                <span class="box-lbl">SIMULATED SCORE AFTER</span>
+                                <span class="score-huge text-emerald" id="sim-score-after">84</span>
+                                <span class="sub-lbl text-emerald">High Ecological Resilience</span>
+                            </div>
+                        </div>
+
+                        <!-- Impact Metrics Grid -->
+                        <div class="impact-metrics-grid">
+                            <div class="imp-card">
+                                <div class="imp-icon text-cyan"><i data-lucide="thermometer-snowflake"></i></div>
+                                <div class="imp-val text-cyan" id="sim-temp-change">-1.2°C</div>
+                                <div class="imp-lbl">Temp Cooling</div>
+                            </div>
+                            <div class="imp-card">
+                                <div class="imp-icon text-emerald"><i data-lucide="shield-check"></i></div>
+                                <div class="imp-val text-emerald" id="sim-flood-risk">-38%</div>
+                                <div class="imp-lbl">Flood Risk Cut</div>
+                            </div>
+                            <div class="imp-card">
+                                <div class="imp-icon text-emerald"><i data-lucide="trees"></i></div>
+                                <div class="imp-val text-emerald" id="sim-green-cover">+28.5%</div>
+                                <div class="imp-lbl">Green Cover Gain</div>
+                            </div>
+                            <div class="imp-card">
+                                <div class="imp-icon text-cyan"><i data-lucide="droplets"></i></div>
+                                <div class="imp-val text-cyan" id="sim-water-avail">+44.0%</div>
+                                <div class="imp-lbl">Water Security</div>
+                            </div>
+                            <div class="imp-card">
+                                <div class="imp-icon text-purple"><i data-lucide="wind"></i></div>
+                                <div class="imp-val text-purple" id="sim-aqi-gain">+36.0 AQI</div>
+                                <div class="imp-lbl">Air Quality Rec.</div>
+                            </div>
+                            <div class="imp-card">
+                                <div class="imp-icon text-emerald"><i data-lucide="leaf"></i></div>
+                                <div class="imp-val text-emerald" id="sim-carbon-offset">-48.2 Mt</div>
+                                <div class="imp-lbl">Carbon Offset/yr</div>
+                            </div>
+                        </div>
+
+                        <!-- Impact Comparison Chart -->
+                        <div class="lab-chart-wrapper">
+                            <canvas id="chart-repair-impact"></canvas>
+                        </div>
+
+                        <!-- AI Repair Analysis Synthesizer -->
+                        <div class="ai-repair-box">
+                            <div class="ai-repair-header">
+                                <i data-lucide="sparkles" class="icon-emerald"></i>
+                                <span>Earth Repair Lab AI Diagnosis</span>
+                            </div>
+                            <p id="ai-repair-explanation">
+                                Reforesting 25,000 hectares along degraded buffer corridors combined with a 45%
+                                industrial emission cut restores local transpiration cycles. Microclimate cooling
+                                reduces drought risk while mangrove/wetland buffers lower coastal flood vulnerability by
+                                38%.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 6: GLOBAL EARTH DASHBOARD ================= -->
+        <section id="tab-global-map" class="tab-page">
+            <div class="page-container">
+                <div class="global-map-header glass-card">
+                    <div>
+                        <h2><i data-lucide="map" class="icon-cyan"></i> Global Earth Heatmap Layers</h2>
+                        <p>Switch between environmental telemetry overlays on an interactive world canvas.</p>
+                    </div>
+
+                    <div class="map-layer-selector" id="map-layer-buttons">
+                        <button class="layer-btn active" data-layer="forest" onclick="switchMapLayer('forest')">
+                            <i data-lucide="trees"></i> Forest Cover
+                        </button>
+                        <button class="layer-btn" data-layer="temp" onclick="switchMapLayer('temp')">
+                            <i data-lucide="thermometer"></i> Temperature
+                        </button>
+                        <button class="layer-btn" data-layer="flood" onclick="switchMapLayer('flood')">
+                            <i data-lucide="waves"></i> Flood Risk
+                        </button>
+                        <button class="layer-btn" data-layer="urban" onclick="switchMapLayer('urban')">
+                            <i data-lucide="building-2"></i> Urban Growth
+                        </button>
+                        <button class="layer-btn" data-layer="fire" onclick="switchMapLayer('fire')">
+                            <i data-lucide="flame"></i> Wildfires
+                        </button>
+                        <button class="layer-btn" data-layer="air" onclick="switchMapLayer('air')">
+                            <i data-lucide="wind"></i> Air Quality
+                        </button>
+                        <button class="layer-btn" data-layer="carbon" onclick="switchMapLayer('carbon')">
+                            <i data-lucide="cloud"></i> Carbon Emissions
+                        </button>
+                        <button class="layer-btn" data-layer="bio" onclick="switchMapLayer('bio')">
+                            <i data-lucide="bug"></i> Biodiversity
+                        </button>
+                    </div>
+                </div>
+
+                <div class="map-canvas-stage glass-card">
+                    <canvas id="global-heatmap-canvas" width="1100" height="550"></canvas>
+
+                    <div class="map-legend-overlay glass-card">
+                        <h5 id="legend-layer-name">Forest Cover Density</h5>
+                        <div class="legend-bar" id="legend-color-bar"></div>
+                        <div class="legend-labels">
+                            <span id="legend-min-lbl">Low Risk / Density</span>
+                            <span id="legend-max-lbl">High Risk / Density</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 7: EARTH AI ASSISTANT ================= -->
+        <section id="tab-earth-ai" class="tab-page">
+            <div class="page-container">
+                <div class="ai-chat-container glass-card">
+                    <div class="ai-chat-sidebar">
+                        <div class="ai-bot-avatar">
+                            <i data-lucide="bot"></i>
+                            <div class="online-indicator"></div>
+                        </div>
+                        <h3>Earth AI Assistant</h3>
+                        <p class="bot-subtitle">Earth Memory Guardian • Environment, Climate, Cryosphere & Ecosystem Knowledge</p>
+
+                        <div class="suggested-prompts-title">
+                            <span>Suggested Questions</span>
+                        </div>
+                        <div class="suggested-prompts">
+                            <button class="prompt-chip"
+                                onclick="askAiQuestion('What is climate change?')">
+                                🌡️ What is climate change?
+                            </button>
+                            <button class="prompt-chip"
+                                onclick="askAiQuestion('Why are coral reefs important?')">
+                                🪸 Why are coral reefs important?
+                            </button>
+                            <button class="prompt-chip"
+                                onclick="askAiQuestion('Tell me about the Himalayas.')">
+                                🏔️ Tell me about the Himalayas.
+                            </button>
+                            <button class="prompt-chip"
+                                onclick="askAiQuestion('How does plastic pollution affect oceans?')">
+                                🌊 How does plastic pollution affect oceans?
+                            </button>
+                            <button class="prompt-chip"
+                                onclick="askAiQuestion('What can I do to help the environment?')">
+                                🌱 What can I do to help the environment?
+                            </button>
+                            <button class="prompt-chip"
+                                onclick="askAiQuestion('Tell me about endangered animals.')">
+                                🐾 Tell me about endangered animals.
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="ai-chat-main">
+                        <div class="chat-messages-scroll" id="chat-messages-container">
+                            <div class="chat-message bot-msg">
+                                <div class="msg-avatar"><i data-lucide="bot"></i></div>
+                                <div class="msg-bubble">
+                                    Hello! I am your <strong>Earth Memory Guardian</strong>. Ask me anything about climate change, forests, oceans, glaciers, wildlife, biodiversity, sustainability, or how you can help protect our planet!
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="chat-input-area">
+                            <input type="text" id="ai-chat-input"
+                                placeholder="Ask Earth AI a question (e.g., What is climate change? How to reduce plastic waste?)..."
+                                onkeypress="handleChatKeyPress(event)">
+                            <button class="glass-btn btn-primary" onclick="submitChatFromInput()">
+                                Send <i data-lucide="send"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- AUTHENTICATION MODAL -->
+    <div class="modal-overlay hidden" id="auth-modal">
+        <div class="modal-card glass-card">
+            <button class="modal-close-btn" onclick="closeAuthModal()"><i data-lucide="x"></i></button>
+
+            <div class="modal-header">
+                <div class="logo-icon-wrapper">
+                    <i data-lucide="globe"></i>
+                </div>
+                <h3>Earth Memory Network Account</h3>
+                <p>Sign in to save reports, bookmark locations, and run custom predictions.</p>
+            </div>
+
+            <div class="auth-buttons-group">
+                <button class="glass-btn auth-provider-btn google-btn" onclick="loginWithGoogle()">
+                    <svg width="18" height="18" viewBox="0 0 24 24">
+                        <path fill="#4285F4"
+                            d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                        <path fill="#34A853"
+                            d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                        <path fill="#FBBC05"
+                            d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
+                        <path fill="#EA4335"
+                            d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
+                    </svg>
+                    Continue with Google
+                </button>
+            </div>
+
+            <div class="auth-divider"><span>OR EMAIL LOGIN</span></div>
+
+            <form onsubmit="handleEmailLogin(event)" class="auth-form">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="auth-email" placeholder="researcher@agency.org" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="auth-password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="glass-btn btn-primary btn-block glow-emerald-btn">
+                    Sign In / Register
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <button class="btn-text" onclick="continueAsGuest()">Continue as Guest Mode</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- USER PROFILE MODAL -->
+    <div class="modal-overlay hidden" id="profile-modal">
+        <div class="modal-card glass-card modal-lg">
+            <button class="modal-close-btn" onclick="closeProfileModal()"><i data-lucide="x"></i></button>
+
+            <div class="profile-header">
+                <div class="user-avatar-large" id="profile-avatar-icon">
+                    <i data-lucide="user"></i>
+                </div>
+                <div>
+                    <h3 id="profile-display-name">Dr. Alex Vance</h3>
+                    <p id="profile-email-lbl" class="text-sub">alex.vance@earthmemory.org • Researcher</p>
+                </div>
+            </div>
+
+            <div class="profile-tabs">
+                <button class="ptab active" onclick="switchProfileTab('saved-reports')"><i data-lucide="file-text"></i>
+                    Saved Reports</button>
+                <button class="ptab" onclick="switchProfileTab('bookmarks')"><i data-lucide="bookmark"></i> Bookmarked
+                    Locations</button>
+                <button class="ptab" onclick="switchProfileTab('settings')"><i data-lucide="settings"></i> Settings &
+                    Preferences</button>
+            </div>
+
+            <div class="profile-content-area" id="profile-tab-content">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- AI REPORT DISPLAY MODAL (PRINTABLE / PDF) -->
+    <div class="modal-overlay hidden" id="report-modal">
+        <div class="modal-card glass-card modal-xl">
+            <button class="modal-close-btn" onclick="closeReportModal()"><i data-lucide="x"></i></button>
+
+            <div class="report-actions-bar">
+                <h4>AI Executive Environmental Report</h4>
+                <div class="action-btns">
+                    <button class="glass-btn btn-primary" onclick="printReport()"><i data-lucide="printer"></i> Print /
+                        Save PDF</button>
+                    <button class="glass-btn" onclick="closeReportModal()">Close</button>
+                </div>
+            </div>
+
+            <div class="report-paper-container" id="printable-report-paper">
+                <!-- Generated by reports.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- QUICK SEARCH OVERLAY MODAL -->
+    <div class="modal-overlay hidden" id="quick-search-modal">
+        <div class="modal-card glass-card">
+            <button class="modal-close-btn" onclick="toggleQuickSearchModal()"><i data-lucide="x"></i></button>
+            <h3><i data-lucide="search" class="icon-emerald"></i> Search Any Location on Earth</h3>
+
+            <div class="modal-search-box">
+                <input type="text" id="quick-search-input"
+                    placeholder="Type location name (e.g., Tokyo, Sahara, Great Barrier Reef)..." autocomplete="off">
+                <button class="glass-btn btn-primary"
+                    onclick="executeSearchFromInput('quick-search-input'); toggleQuickSearchModal();">Explore</button>
+            </div>
+            <div class="quick-suggest-list" id="quick-suggestions-box"></div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- External & Custom Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/globe.js"></script>
+    <script src="js/heatmap.js"></script>
+    <script src="js/timeline.js"></script>
+    <script src="js/repairLab.js"></script>
+    <script src="js/aiAssistant.js"></script>
+    <script src="js/reports.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        // Initialize Lucide icons on load
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+        });
+    </script>
+</body>
+
+</html>
